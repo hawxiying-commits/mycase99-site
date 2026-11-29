@@ -378,7 +378,6 @@
     }
     function loop(t){ draw(t); if (visible) raf = requestAnimationFrame(loop); }
     function init(){
-      if (reduce) { box.classList.add('is-awake'); return; }
       paths = trace(); if (!paths.length) { box.classList.add('is-awake'); return; }
       size();
       const n = Math.round(Math.min(42, 14 + W / 32));
@@ -394,7 +393,7 @@
 
   /* ── Hero：風吹葉影＋光束裡的微塵 ── */
   (function sun(){
-    const box = $('[data-sun]'); if (!box || reduce) return;
+    const box = $('[data-sun]'); if (!box) return;
     const img = box.querySelector('img'), dust = box.querySelector('.hero__dust'), dctx = dust.getContext('2d');
     const wind = box.querySelector('.hero__wind'), wctx = wind.getContext('2d');
     const rays = box.querySelector('.hero__rays'), rctx = rays.getContext('2d');
