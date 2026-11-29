@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>光隅相聚｜以腦科學為基礎的團體放鬆與催眠引導</title>
+<meta name="description" content="光隅相聚：為警消、醫護、教育、企業等長期承擔責任的人，提供以腦科學為基礎的團體放鬆與催眠引導。不談玄學、沒有回溯，清醒而自主地好好休息。">
+<meta property="og:title" content="光隅相聚｜因光而聚，因聚而暖">
+<meta property="og:description" content="以腦科學為基礎的團體放鬆與催眠引導。不談玄學、沒有回溯。">
+<meta property="og:image" content="https://mycase99.com/guangyu/assets/hero.jpg">
+<meta property="og:url" content="https://mycase99.com/guangyu/">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!--
+THESIS: 網站是一個「被光照進來的角落」。兩道光（晨曦玫瑰＝小希、午後琥珀＝陽光老師）隨捲動從兩側靠近，在「發起人」與「預約」處交會。拒絕身心靈類常見的紫色星空、曼陀羅與玄秘符號。
+OWN-WORLD: 灰泥米牆（#EFE6D8）＋暖墨（#2A211C）＋琥珀（#D98B2B）＋晨曦玫瑰（#D4866F）；腦科學段落轉入傍晚的深土色。宋體大標、楷體引言、黑體內文；底片質感的寫實光影照片。
+STORY: 窗口人員理解「這不是玄學、是讓大腦休息的方法」→ 相信兩位發起人與流程 → 直接選方案、日期、時段送出團體預約。
+FIRST VIEWPORT: 滿版晨光角落照片，左側大標＋一句說明＋「預約團體場次」主按鈕，下緣三個事實：腦科學取向／沒有回溯／清醒自主。
+FORM: 晨光紙感（使用者指定）。
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+<div class="beams" aria-hidden="true"><span class="beam beam--dawn"></span><span class="beam beam--sun"></span></div>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="光隅相聚 回到頁首">
+    <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="brand__name">光隅相聚</span>
+  </a>
+  <nav class="nav__links" aria-label="主選單">
+    <a href="#what">催眠是什麼</a>
+    <a href="#science">腦科學</a>
+    <a href="#fields">服務場域</a>
+    <a href="#programs">方案</a>
+    <a href="#founders">發起人</a>
+    <a href="#faq">常見問題</a>
+  </nav>
+  <a class="btn btn--small" href="#booking">預約場次</a>
+  <button class="nav__toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="開啟選單"><span></span><span></span></button>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <a href="#what">催眠是什麼</a><a href="#science">腦科學</a><a href="#fields">服務場域</a><a href="#programs">方案</a><a href="#founders">發起人</a><a href="#faq">常見問題</a><a href="#booking" class="btn">預約團體場次</a>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__img" data-sun>
+    <img src="assets/hero.jpg" alt="兩道光從不同的窗照進安靜的房間角落，在地上一圈亞麻坐墊上交會" fetchpriority="high">
+    <canvas class="hero__wind" aria-hidden="true"></canvas>
+    <img class="hero__glow" src="assets/hero.jpg" alt="" aria-hidden="true">
+    <canvas class="hero__rays" aria-hidden="true"></canvas>
+    <canvas class="hero__dust" aria-hidden="true"></canvas>
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <h1 class="hero__title">在世界的某一隅，<br>重新看見<em>自己的光</em></h1>
+    <p class="hero__lede">給長期承擔責任、習慣為他人付出的你：一段以腦科學為基礎的團體放鬆與催眠引導。不談玄學、不做回溯，只讓大腦與身體好好休息一次。</p>
+    <div class="hero__actions">
+      <a class="btn" href="#booking">預約團體場次<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="link" href="#what">先了解催眠是什麼</a>
+    </div>
+  </div>
+  <ul class="hero__facts" aria-label="三個重點">
+    <li><b>腦科學取向</b><span>注意力與自律神經的調節</span></li>
+    <li><b>沒有回溯</b><span>不談前世、不挖創傷</span></li>
+    <li><b>清醒自主</b><span>聽得見、記得住、隨時可以停</span></li>
+  </ul>
+</section>
+
+<!-- WHAT IT IS / ISN'T -->
+<section class="what wrap" id="what">
+  <div class="what__head">
+    <h2 class="h2">催眠，是大腦的一種<br>專注而放鬆的狀態</h2>
+    <p class="lead">就像沉浸在一本好書裡、開車時忘了剛剛經過哪個路口。注意力高度集中、外界退到背景。這是每個人每天都經歷過的自然現象，我們只是陪你，有意識地走進去，找回自我的力量，再穩穩地走出來。</p>
+  </div>
+  <div class="ledger">
+    <div class="ledger__col ledger__col--is">
+      <h3>光隅相聚 <span>是</span></h3>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>引導注意力聚焦</b>把注意力從待辦清單，帶回呼吸與身體的感覺。</div></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>練習放鬆反應</b>讓身體從警戒狀態，轉換到休息與修復。</div></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>團體中的安心陪伴</b>和同樣辛苦的夥伴一起停下來，不需要獨自撐著。</div></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>帶得走的方法</b>學會回到工作崗位後，也能自己使用的簡易放鬆技巧。</div></li>
+      </ul>
+    </div>
+    <div class="ledger__col ledger__col--isnt">
+      <h3>光隅相聚 <span>不是</span></h3>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-x"/></svg><div><b>前世或童年回溯</b>我們不帶你回到過去，也不探挖創傷記憶。</div></li>
+        <li><svg aria-hidden="true"><use href="#i-x"/></svg><div><b>玄學、通靈或宗教儀式</b>沒有水晶、符號與能量說法，只有可被理解的身心機制。</div></li>
+        <li><svg aria-hidden="true"><use href="#i-x"/></svg><div><b>舞台秀式的控制</b>你不會失去意識，也不會做出違反意願的事。</div></li>
+        <li><svg aria-hidden="true"><use href="#i-x"/></svg><div><b>醫療或心理治療</b>這是壓力調適與身心關懷，不取代專業醫療。</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SCIENCE -->
+<section class="science" id="science">
+  <div class="science__bg" aria-hidden="true"><div class="neuro" data-neuro><img src="assets/neural.jpg" alt=""><canvas></canvas></div></div>
+  <div class="wrap science__inner">
+    <div class="science__text">
+      <h2 class="h2 h2--light">一場團體引導裡，<br>大腦經歷了什麼</h2>
+      <p class="lead lead--light">每一個步驟都有它的用意。下面這條線，是一場九十分鐘場次中，身體警戒程度大致的變化。</p>
+    </div>
+    <figure class="curve" data-curve>
+      <button class="curve__play" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg><span>放慢，跟著音樂走一次</span></button>
+      <svg viewBox="0 0 1000 360" role="img" aria-labelledby="curve-title">
+        <title id="curve-title">場次中警戒程度的變化：從抵達時的高警戒，逐步降到深度休息，最後回到清醒，找回平靜的力量</title>
+        <defs>
+          <linearGradient id="curveStroke" x1="0" x2="1">
+            <stop offset="0" stop-color="#E7A15A"/><stop offset=".55" stop-color="#F3D9B8"/><stop offset="1" stop-color="#E9A9A0"/>
+          </linearGradient>
+          <linearGradient id="curveFill" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#E7A15A" stop-opacity=".22"/><stop offset="1" stop-color="#E7A15A" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="curveClip"><rect class="curve__clip" x="0" y="0" width="1000" height="360"/></clipPath>
+        </defs>
+        <g class="curve__grid">
+          <line x1="40" y1="60" x2="960" y2="60"/><line x1="40" y1="180" x2="960" y2="180"/><line x1="40" y1="300" x2="960" y2="300"/>
+        </g>
+        <text class="curve__axis" x="40" y="48">警戒・戰或逃</text>
+        <text class="curve__axis" x="40" y="322">休息・修復</text>
+        <path class="curve__area" clip-path="url(#curveClip)" d="M60 70 C 160 72, 200 120, 240 150 S 380 230, 420 250 S 560 296, 600 298 S 700 296, 760 240 S 860 180, 940 186 L 940 300 L 60 300 Z" fill="url(#curveFill)"/>
+        <path class="curve__line" d="M60 70 C 160 72, 200 120, 240 150 S 380 230, 420 250 S 560 296, 600 298 S 700 296, 760 240 S 860 180, 940 186" fill="none" stroke="url(#curveStroke)" stroke-width="3.5" stroke-linecap="round"/>
+        <g class="curve__dots">
+          <circle cx="60" cy="70" r="6"/><circle cx="240" cy="150" r="6"/><circle cx="420" cy="250" r="6"/><circle cx="600" cy="298" r="6"/><circle cx="760" cy="240" r="6"/><circle cx="940" cy="186" r="6"/>
+        </g>
+      </svg>
+      <ol class="curve__steps">
+        <li><b>抵達</b><span>放下手機與任務，認識今天的流程與「隨時可以停下」的約定。</span></li>
+        <li><b>呼吸與身體掃描</b><span>放慢吐氣，啟動副交感神經，肩頸與下顎開始鬆開。</span></li>
+        <li><b>專注引導</b><span>注意力收窄到聲音與畫面，反覆思慮自然退到背景。</span></li>
+        <li><b>深度休息</b><span>在安全的團體中，讓身體真正停機幾分鐘。</span></li>
+        <li><b>喚醒</b><span>逐步數回、伸展，回到清醒，找回平靜的力量。</span></li>
+        <li><b>分享與整合</b><span>帶走一個三分鐘就能自己做的簡易練習。</span></li>
+      </ol>
+    </figure>
+    <div class="science__notes">
+      <p><b>注意力網路</b>神經影像研究觀察到，催眠狀態下，與注意力控制、身體覺察相關的大腦區域，活動與連結會產生變化。</p>
+      <p><b>自律神經</b>緩慢呼吸與放鬆引導，有助身體從交感神經主導的警戒模式，轉換到副交感神經主導的休息模式。</p>
+      <p><b>清醒與選擇權</b>整個過程你都保有意識，聽得見、記得住，也隨時可以睜開眼睛結束。</p>
+      <small>參考：Jiang, H. et al. (2017). Brain Activity and Functional Connectivity Associated with Hypnosis. <i>Cerebral Cortex</i>, 27(8).</small>
+    </div>
+  </div>
+</section>
+
+<!-- FIELDS -->
+<section class="fields wrap" id="fields">
+  <div class="section-head">
+    <h2 class="h2">給那些<br>總是先照顧別人的你</h2>
+    <p class="lead">我們把團體放鬆帶進不同的工作現場。每一個場域的辛苦不同，場次的引導內容也會跟著調整。</p>
+  </div>
+  <div class="fields__grid">
+    <article class="field field--a">
+      <img src="assets/field-firstresponders.jpg" alt="消防頭盔與工作手套靜靜放在陽光照到的木長椅上" loading="lazy">
+      <div><h3>警察與消防</h3><p>長時間待命、隨時切換到緊急狀態。練習讓身體在任務結束後，真的「下班」。</p></div>
+    </article>
+    <article class="field field--b">
+      <img src="assets/field-medical.jpg" alt="聽診器捲放在摺好的淺藍色醫護服上，旁邊一杯熱茶" loading="lazy">
+      <div><h3>醫護人員</h3><p>輪班、情緒勞動與高度專注。在交班之間，留一段時間給自己。</p></div>
+    </article>
+    <article class="field field--c">
+      <img src="assets/field-education.jpg" alt="課後的書桌上放著幾本舊書、粉筆與老花眼鏡" loading="lazy">
+      <div><h3>教育工作者</h3><p>面對學生、家長與行政的多重期待。把陪伴別人的力氣，放回到自己身上。</p></div>
+    </article>
+    <article class="field field--d">
+      <img src="assets/field-corporate.jpg" alt="闔上的筆電、空白識別證與一杯冒著熱氣的茶" loading="lazy">
+      <div><h3>企業與組織</h3><p>KPI 與會議之間的持續緊繃。作為員工關懷與職場心理健康的一環。</p></div>
+    </article>
+  </div>
+  <p class="fields__more">社福團體、公益組織、社區與家長團體，也<a class="link" href="#booking">歡迎來信告訴我們你的場域</a></p>
+</section>
+
+<!-- SESSION PHOTO BAND -->
+<section class="band" aria-label="場次現場示意">
+  <img src="assets/session.jpg" alt="從高處看下去，一群人坐在排成圓圈的木椅上閉眼休息，兩道窗光落在他們身上" loading="lazy">
+  <blockquote class="band__quote">
+    <p>我們不必照亮整個世界<br>只願在世界的某一隅落<br>讓每一個與我們相聚的人<br>重新看見自己的光</p>
+  </blockquote>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs wrap" id="programs">
+  <div class="section-head">
+    <h2 class="h2">三種相聚的方式</h2>
+    <p class="lead">依照單位的時間與需求選擇；場地可在貴單位或我們安排。每一場都由兩位發起人共同帶領。</p>
+  </div>
+  <div class="program-list">
+    <article class="program" data-program="pause">
+      <header>
+        <h3>片刻停靠</h3>
+        <p class="program__sub">入門體驗場</p>
+      </header>
+      <dl class="program__meta">
+        <div><dt>時長</dt><dd>60 分鐘</dd></div>
+        <div><dt>人數</dt><dd>10–40 人</dd></div>
+        <div><dt>適合</dt><dd>第一次接觸、員工關懷活動、研習時段</dd></div>
+      </dl>
+      <p>認識催眠與放鬆反應的原理，完整體驗一次團體引導，帶走三分鐘自我放鬆練習。</p>
+      <a class="btn btn--ghost" href="#booking" data-pick="pause">預約這個方案</a>
+    </article>
+    <article class="program program--feature" data-program="restore">
+      <header>
+        <h3>深層修復</h3>
+        <p class="program__sub">深度工作坊</p>
+      </header>
+      <dl class="program__meta">
+        <div><dt>時長</dt><dd>90 分鐘</dd></div>
+        <div><dt>人數</dt><dd>8–25 人</dd></div>
+        <div><dt>適合</dt><dd>人數較多的單位，或想要更深層休息的團隊</dd></div>
+      </dl>
+      <p>身心覺察、兩段深度催眠引導與小組分享，依場域調整引導內容，讓團隊一起慢下來。</p>
+      <a class="btn" href="#booking" data-pick="restore">預約這個方案</a>
+    </article>
+    <article class="program" data-program="series">
+      <header>
+        <h3>光隅計畫</h3>
+        <p class="program__sub">完整場次</p>
+      </header>
+      <dl class="program__meta">
+        <div><dt>時長</dt><dd>120 分鐘</dd></div>
+        <div><dt>人數</dt><dd>8–20 人</dd></div>
+        <div><dt>適合</dt><dd>希望時間充裕，能好好安定下來、也有空間提問的單位</dd></div>
+      </dl>
+      <p>完整走過放鬆、深度引導與團體分享，最後還有一段讓心真正安定下來的體驗，留給當天的你。</p>
+      <a class="btn btn--ghost" href="#booking" data-pick="series">預約這個方案</a>
+    </article>
+  </div>
+  <p class="programs__note">費用依場域、人數與交通報價；公益與弱勢團體場次歡迎洽詢。</p>
+</section>
+
+<!-- FOUNDERS -->
+<section class="founders" id="founders">
+  <div class="wrap">
+    <h2 class="h2 founders__title">兩道光的相遇</h2>
+    <p class="founders__sub">光隅相聚共同發起人</p>
+    <div class="founders__grid">
+      <article class="founder founder--dawn">
+        <p class="founder__light">晨曦</p>
+        <h3>小希老師</h3>
+        <p class="founder__tag">以 AI 為專業，以公益為初心</p>
+        <p>好希影創意設計創辦人，長期投入 AI 應用教育、數位創作、影音行銷及人才培育，並擁有兩岸教學與演講經驗。</p>
+        <p>相信科技的價值，不只是提高效率，更是為生命創造更多可能。多年來持續陪伴脊髓損傷傷友，提供無償 AI 數位技能教學、參與公益活動，協助傷友探索數位創作、居家工作與自我實現的可能性。</p>
+        <p>在公益服務的過程中，深刻體會到，人所需要的不只是技能與機會，更需要被理解、被看見，以及重新相信自己的力量。</p>
+        <p class="founder__motto">以科技拓展生命的可能，以公益守護人性的溫度。</p>
+        <a class="founder__social" href="https://www.facebook.com/ching.lien.3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>小希老師的 Facebook<span class="sr-only">（另開新視窗）</span></a>
+      </article>
+      <figure class="founders__light">
+        <img src="assets/twolights.jpg" alt="一道晨曦玫瑰色的光與一道琥珀色陽光，在灰泥牆上交會成柔和的亮處" loading="lazy">
+      </figure>
+      <article class="founder founder--sun">
+        <p class="founder__light">陽光</p>
+        <h3>陽光老師</h3>
+        <p class="founder__tag">以教育傳遞力量，以行動實踐溫暖</p>
+        <p>葉倚溱，光質創意品牌主理人，國立嘉義大學企業管理碩士（EMBA），長期投入教育培訓、文化創意、志工服務及公共活動策劃。</p>
+        <p>擁有大專院校、政府機關及職業教育等多元教學經驗，曾擔任教育部青年發展署中彰投青年志工中心顧問、救國團團委會總幹事，並於 2020 年榮獲臺中市社會優秀青年。</p>
+        <p>多年來透過教育、文化與社會參與，將專業轉化為服務社會的力量，讓人與人之間產生更多理解、連結與溫度。</p>
+        <p>在光隅相聚裡，陽光老師會帶大家用最簡單的方式，讓心慢慢安定下來，心情也跟著舒緩。</p>
+        <p class="founder__motto">以教育啟發生命，以行動傳遞溫暖。</p>
+      </article>
+    </div>
+
+    <div class="origin">
+      <h3 class="origin__title">不同的專業，相同的初心</h3>
+      <div class="origin__body">
+        <p>一位從科技與數位教育出發，一位從文化、教育與社會服務深耕。看似不同的生命道路，卻有著相同的信念：</p>
+        <p class="origin__belief">每個人的生命都有價值，每個人都值得被理解，而每一份專業，都有機會成為支持他人的力量。</p>
+        <p>小希的晨曦，是為生命開啟更多可能的希望。陽光老師的陽光，是陪伴生命穩定前行的溫暖。</p>
+        <p>兩道光的相遇，不是為了讓自己更加耀眼，而是希望運用彼此的專業，為更多人創造一個能夠安心停留、休息與重新出發的角落。於是，有了【光隅相聚】。</p>
+        <p>我們希望將這份關懷帶進警消、醫護、教育、企業及不同的社會場域，透過團體放鬆、催眠引導與身心關懷，陪伴那些長期承擔責任、習慣為他人付出的人，重新感受自己的存在與價值。</p>
+      </div>
+      <p class="origin__close">因光而聚，因聚而暖，讓善意持續發生。</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="wrap booking__wrap">
+    <div class="booking__intro">
+      <h2 class="h2">預約一場相聚</h2>
+      <p class="lead">四個步驟完成團體預約。送出後，我們會在三個工作天內與窗口聯繫，確認場地、人數與當天流程。</p>
+      <p class="demo-flag"><svg aria-hidden="true"><use href="#i-info"/></svg>展示版：預約資料只儲存在這台裝置的瀏覽器中。</p>
+      <ol class="stepper" aria-label="預約步驟">
+        <li data-step-dot="1" class="is-active"><span>1</span>選擇方案</li>
+        <li data-step-dot="2"><span>2</span>日期與時段</li>
+        <li data-step-dot="3"><span>3</span>單位資訊</li>
+        <li data-step-dot="4"><span>4</span>確認送出</li>
+      </ol>
+    </div>
+
+    <form class="booker" id="booker" novalidate>
+      <!-- Step 1 -->
+      <fieldset class="step is-active" data-step="1">
+        <legend>選擇方案</legend>
+        <div class="choices" role="radiogroup" aria-label="方案">
+          <label class="choice"><input type="radio" name="program" value="pause" required><span class="choice__body"><b>片刻停靠</b><small>入門體驗場・60 分鐘・10–40 人</small></span></label>
+          <label class="choice"><input type="radio" name="program" value="restore"><span class="choice__body"><b>深層修復</b><small>深度工作坊・90 分鐘・8–25 人</small></span></label>
+          <label class="choice"><input type="radio" name="program" value="series"><span class="choice__body"><b>光隅計畫</b><small>完整場次・120 分鐘・8–20 人</small></span></label>
+        </div>
+        <p class="field-error" data-error="program" hidden>請先選擇一個方案。</p>
+        <div class="step__nav"><span></span><button type="button" class="btn" data-next>下一步：選日期</button></div>
+      </fieldset>
+
+      <!-- Step 2 -->
+      <fieldset class="step" data-step="2">
+        <legend>日期與時段</legend>
+        <div class="cal">
+          <div class="cal__head">
+            <button type="button" class="cal__nav" data-cal="-1" aria-label="上個月"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+            <p class="cal__title" aria-live="polite"></p>
+            <button type="button" class="cal__nav" data-cal="1" aria-label="下個月"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+          <div class="cal__dow" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+          <div class="cal__grid" role="grid"></div>
+          <ul class="cal__legend"><li><i class="lg lg--open"></i>可預約</li><li><i class="lg lg--few"></i>剩少量時段</li><li><i class="lg lg--full"></i>已額滿／休息日</li></ul>
+        </div>
+        <div class="slots" aria-live="polite">
+          <p class="slots__hint">請先在月曆上選一天。</p>
+        </div>
+        <p class="field-error" data-error="slot" hidden>請選擇日期與時段。</p>
+        <div class="step__nav"><button type="button" class="link" data-prev>上一步</button><button type="button" class="btn" data-next>下一步：填寫資訊</button></div>
+      </fieldset>
+
+      <!-- Step 3 -->
+      <fieldset class="step" data-step="3">
+        <legend>單位資訊</legend>
+        <div class="form-grid">
+          <label class="f f--wide"><span>單位名稱</span><input name="org" autocomplete="organization" required placeholder="例：臺中市○○消防分隊"></label>
+          <label class="f"><span>場域類型</span>
+            <select name="sector" required>
+              <option value="">請選擇</option><option>警察・消防</option><option>醫療・護理</option><option>教育・學校</option><option>企業・組織</option><option>社福・公益團體</option><option>其他</option>
+            </select></label>
+          <label class="f"><span>預估人數</span><input name="size" type="number" inputmode="numeric" min="1" max="200" required placeholder="例：20"></label>
+          <label class="f"><span>場地安排</span>
+            <select name="venue" required>
+              <option value="">請選擇</option><option>貴單位場地</option><option>請光隅相聚協助安排</option><option>尚未確定</option>
+            </select></label>
+          <label class="f"><span>活動縣市</span><input name="city" required placeholder="例：臺中市"></label>
+          <label class="f"><span>聯絡窗口</span><input name="contact" autocomplete="name" required placeholder="姓名與職稱"></label>
+          <label class="f"><span>聯絡電話</span><input name="phone" type="tel" autocomplete="tel" required placeholder="例：0912-345-678"></label>
+          <label class="f f--wide"><span>Email</span><input name="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+          <label class="f f--wide"><span>想讓我們知道的事 <i>選填</i></span><textarea name="note" rows="3" placeholder="例：團隊近期剛結束大型任務、希望安排在交班後、有夥伴需要座椅而非地墊……"></textarea></label>
+          <label class="consent f--wide"><input type="checkbox" name="consent" required><span>我了解本活動為團體放鬆與壓力調適課程，<b>非醫療行為</b>，不取代專業醫療或心理治療；若參與者有癲癇、思覺失調或其他正在治療中的身心狀況，會事先告知。</span></label>
+        </div>
+        <p class="field-error" data-error="info" hidden>還有欄位需要填寫，已幫你標示出來。</p>
+        <div class="step__nav"><button type="button" class="link" data-prev>上一步</button><button type="button" class="btn" data-next>下一步：確認內容</button></div>
+      </fieldset>
+
+      <!-- Step 4 -->
+      <fieldset class="step" data-step="4">
+        <legend>確認送出</legend>
+        <dl class="summary"></dl>
+        <div class="step__nav"><button type="button" class="link" data-prev>返回修改</button><button type="submit" class="btn">送出預約</button></div>
+      </fieldset>
+
+      <!-- Done -->
+      <div class="done" data-step="done" hidden tabindex="-1">
+        <svg class="done__mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+        <h3>收到你的預約了</h3>
+        <p class="done__code">預約編號 <b></b></p>
+        <p class="done__text"></p>
+        <div class="done__actions">
+          <button type="button" class="btn btn--ghost" data-ics>加入行事曆</button>
+          <button type="button" class="link" data-restart>再預約一場</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq wrap" id="faq">
+  <h2 class="h2">關於催眠，大家常問的</h2>
+  <div class="faq__list">
+    <details><summary>被催眠時會失去意識嗎？</summary><p>不會。催眠是一種專注而放鬆的清醒狀態，你聽得見引導、也聽得見周圍的聲音，結束後記得過程。任何時候想停下來，只要睜開眼睛就可以。</p></details>
+    <details><summary>會不會被控制，說出不想說的事？</summary><p>不會。你不會做出違反自己意願的事。我們的團體場次也不需要任何人公開分享私事，分享環節完全自由參加。</p></details>
+    <details><summary>你們會做前世或童年回溯嗎？</summary><p>不會。光隅相聚不做任何形式的回溯，也不探挖創傷記憶。我們專注在「此時此刻」的放鬆與身心調節。</p></details>
+    <details><summary>跟宗教或身心靈有關嗎？</summary><p>沒有。內容以注意力、呼吸與自律神經調節等可被理解的機制為基礎，不涉及任何宗教、能量或靈性說法，不同信仰的夥伴都能安心參加。</p></details>
+    <details><summary>誰比較不適合參加？</summary><p>有癲癇、思覺失調、嚴重解離症狀，或正在接受精神科治療的夥伴，請先與主治醫師討論並事先告知我們；身體不適也可以選擇參與，或只在旁聆聽。</p></details>
+    <details><summary>當天需要準備什麼？</summary><p>穿寬鬆舒適的衣服即可。場地需要可以調暗燈光、相對安靜，每人一張椅子，過程中不會有人進出打擾。不需要躺下或準備瑜伽墊，我們會事先與窗口確認場地。</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+      <p class="footer__name">光隅相聚</p>
+      <p class="footer__line">因光而聚，因聚而暖，讓善意持續發生。</p>
+    </div>
+    <div class="footer__contact">
+      <p><b>合作洽詢</b></p>
+      <p>Email：<span class="ph">hello@example.com（待提供）</span></p>
+      <p>LINE 官方帳號：<span class="ph">待提供</span></p>
+      <p>共同發起：好希影創意設計 × 光質創意</p>
+    </div>
+    <p class="footer__legal">本計畫為團體放鬆與壓力調適課程，非醫療行為，不取代專業醫療或心理治療。<br>© 2026 光隅相聚　·　<a href="admin.html">預約管理（展示）</a></p>
+  </div>
+</footer>
+
+<!-- Icon + mark sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40">
+    <path d="M6 4 L22 30 L14 30 Z" fill="#E3A08C" opacity=".85"/>
+    <path d="M34 4 L18 30 L26 30 Z" fill="#E6A243" opacity=".85"/>
+    <path d="M20 6 V30 M20 30 L6 37 M20 30 L34 37" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4L19 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 11v5.5M12 7.6v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<script src="booking-store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

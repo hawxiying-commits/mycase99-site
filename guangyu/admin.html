@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>預約管理｜光隅相聚</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{background:var(--paper-3)}
+  .adm{max-width:1280px;margin:0 auto;padding:32px var(--gut) 80px}
+  .adm__top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1.5px solid var(--ink)}
+  .adm__top .brand{color:var(--ink)}
+  .adm__top h1{font:500 22px/1.3 var(--serif);letter-spacing:.14em;margin:0 auto 0 8px}
+  .adm__bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0}
+  .adm__bar .f{display:flex;align-items:center;gap:8px}
+  .adm__bar select,.adm__bar input{width:auto;min-width:9em}
+  .adm__count{margin-left:auto;color:var(--ink-3);font-size:14.5px}
+  .stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 8px;font-size:15px;color:var(--ink-2)}
+  .stats b{font:500 22px/1 var(--serif);color:var(--ink);margin-right:6px}
+  .tbl-wrap{overflow-x:auto;background:#fff;border-radius:14px;box-shadow:0 20px 50px -36px rgba(84,56,30,.5),inset 0 0 0 1px var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:980px}
+  th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:500;color:var(--ink-3);letter-spacing:.08em;font-size:13.5px;background:var(--paper-3);position:sticky;top:0}
+  td small{display:block;color:var(--ink-3);font-size:13px}
+  tr:last-child td{border-bottom:0}
+  .code{font-weight:500;letter-spacing:.06em;white-space:nowrap}
+  .status{border:0;border-radius:999px;padding:6px 30px 6px 12px;font:500 13.5px var(--sans);cursor:pointer;appearance:none;-webkit-appearance:none;background:#F6E3C4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5' fill='none' stroke='%232A211C' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center/16px;color:#5B3608}
+  .status[data-v="已確認"]{background-color:#DCE8D2;color:#2F4A22}
+  .status[data-v="已取消"]{background-color:#EEE6DE;color:#7A685B}
+  .del{border:0;background:none;color:var(--ink-3);cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:.3em}
+  .del:hover{color:#A3341C}
+  .empty{padding:80px 20px;text-align:center;color:var(--ink-3)}
+  .empty svg{width:64px;height:64px;margin:0 auto 16px;color:var(--ink-3)}
+  .empty p{margin:0 0 18px}
+</style>
+</head>
+<body>
+<div class="adm">
+  <div class="adm__top">
+    <a class="brand" href="index.html" aria-label="回到光隅相聚首頁"><svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg><span class="brand__name">光隅相聚</span></a>
+    <h1>預約管理</h1>
+    <button class="btn btn--small btn--ghost" id="csv">匯出 CSV</button>
+    <button class="btn btn--small" id="clear">清除展示資料</button>
+  </div>
+  <p class="demo-flag"><svg aria-hidden="true"><use href="#i-info"/></svg>展示版：這裡只會看到「這台裝置、這個瀏覽器」送出的預約。正式上線前需改接雲端資料庫或 Google 試算表。</p>
+
+  <div class="adm__bar">
+    <label class="f"><span>狀態</span><select id="fStatus"><option value="">全部</option><option>待確認</option><option>已確認</option><option>已取消</option></select></label>
+    <label class="f"><span>方案</span><select id="fProgram"><option value="">全部</option><option value="pause">片刻停靠</option><option value="restore">深層修復</option><option value="series">光隅計畫</option></select></label>
+    <label class="f"><span>搜尋</span><input id="fText" type="search" placeholder="單位、窗口、編號"></label>
+    <p class="adm__count" id="count"></p>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tbl-wrap" id="wrap"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40"><path d="M6 4 L22 30 L14 30 Z" fill="#E3A08C" opacity=".85"/><path d="M34 4 L18 30 L26 30 Z" fill="#E6A243" opacity=".85"/><path d="M20 6 V30 M20 30 L6 37 M20 30 L34 37" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 11v5.5M12 7.6v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+<script src="booking-store.js"></script>
+<script>
+(function(){
+  const G = window.GuangYu, $ = s => document.querySelector(s);
+  const WEEK = ['日','一','二','三','四','五','六'];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = ds => { const d = new Date(ds+'T00:00:00'); return `${d.getMonth()+1}/${d.getDate()}（${WEEK[d.getDay()]}）`; };
+
+  function filtered(){
+    const st = $('#fStatus').value, pg = $('#fProgram').value, q = $('#fText').value.trim().toLowerCase();
+    return G.load()
+      .filter(b => (!st || b.status === st) && (!pg || b.program === pg))
+      .filter(b => !q || [b.id,b.org,b.contact,b.email,b.phone].join(' ').toLowerCase().includes(q))
+      .sort((a,b) => (a.date+a.start).localeCompare(b.date+b.start));
+  }
+
+  function render(){
+    const all = G.load(), list = filtered();
+    const by = s => all.filter(b => b.status === s).length;
+    $('#stats').innerHTML = `<span><b>${by('待確認')}</b>待確認</span><span><b>${by('已確認')}</b>已確認</span><span><b>${all.filter(b=>b.status!=='已取消').reduce((n,b)=>n+(+b.size||0),0)}</b>預計服務人次</span>`;
+    $('#count').textContent = `顯示 ${list.length} / ${all.length} 筆`;
+    if (!all.length) {
+      $('#wrap').innerHTML = `<div class="empty"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg><p>還沒有任何預約。</p><a class="btn btn--small" href="index.html#booking">到首頁試著預約一場</a></div>`;
+      return;
+    }
+    if (!list.length) { $('#wrap').innerHTML = `<div class="empty"><p>沒有符合篩選條件的預約。</p></div>`; return; }
+    $('#wrap').innerHTML = `<table><thead><tr><th>場次</th><th>方案</th><th>單位</th><th>人數／地點</th><th>聯絡窗口</th><th>備註</th><th>狀態</th><th></th></tr></thead><tbody>${
+      list.map(b => `<tr>
+        <td><span class="code">${fmt(b.date)} ${esc(b.start)}</span><small>${esc(b.id)}</small></td>
+        <td>${esc(G.PROGRAMS[b.program]?.name)}<small>${esc(G.PROGRAMS[b.program]?.duration)}</small></td>
+        <td>${esc(b.org)}<small>${esc(b.sector)}</small></td>
+        <td>${esc(b.size)} 人<small>${esc(b.city)}・${esc(b.venue)}</small></td>
+        <td>${esc(b.contact)}<small>${esc(b.phone)}<br>${esc(b.email)}</small></td>
+        <td>${esc(b.note) || '—'}</td>
+        <td><select class="status" data-id="${esc(b.id)}" data-v="${esc(b.status)}" aria-label="變更 ${esc(b.id)} 狀態">${['待確認','已確認','已取消'].map(s=>`<option${s===b.status?' selected':''}>${s}</option>`).join('')}</select></td>
+        <td><button class="del" data-del="${esc(b.id)}">刪除</button></td>
+      </tr>`).join('')}</tbody></table>`;
+  }
+
+  $('#wrap').addEventListener('change', e => { const s = e.target.closest('.status'); if (s) { G.update(s.dataset.id, { status: s.value }); render(); } });
+  $('#wrap').addEventListener('click', e => { const d = e.target.closest('[data-del]'); if (d && confirm(`確定刪除預約 ${d.dataset.del}？此動作無法復原。`)) { G.remove(d.dataset.del); render(); } });
+  ['#fStatus','#fProgram','#fText'].forEach(s => $(s).addEventListener('input', render));
+  $('#clear').addEventListener('click', () => { if (confirm('確定清除這個瀏覽器中所有展示預約資料？此動作無法復原。')) { G.clear(); render(); } });
+  $('#csv').addEventListener('click', () => {
+    const cols = [['id','預約編號'],['status','狀態'],['program','方案'],['date','日期'],['start','開始'],['end','結束'],['org','單位'],['sector','場域'],['size','人數'],['city','縣市'],['venue','場地'],['contact','聯絡窗口'],['phone','電話'],['email','Email'],['note','備註'],['createdAt','送出時間']];
+    const q = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
+    const rows = [cols.map(c=>q(c[1])).join(',')].concat(filtered().map(b => cols.map(([k]) => q(k==='program' ? G.PROGRAMS[b.program]?.name : b[k])).join(',')));
+    G.download(`光隅相聚預約-${G.iso(new Date())}.csv`, '﻿' + rows.join('\r\n'), 'text/csv;charset=utf-8');
+  });
+  addEventListener('storage', render);
+  render();
+})();
+</script>
+</body>
+</html>
