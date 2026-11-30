@@ -201,12 +201,26 @@
   function setStatus(ids, status) {
     if (!ids.length) return;
     say(amsg, '');
-    call({ action: 'adminSetStatus', token: session.token, ids: ids, status: status }).then(function (j) {
+    var who = rows.filter(function (r) { return ids.indexOf(r.id) >= 0; }), send = false;
+    if (status === '錄取') {
+      // 標為錄取就直接寄錄取通知（2026-11-30 起）；寄過的、測試資料不寄
+      var n = who.filter(function (r) { return r.note !== '測試' && !r.accept; }).length;
+      if (n) {
+        if (!confirm((ids.length > 1 ? '將把這 ' + ids.length + ' 人標為「錄取」，' : '將把 ' + who[0].name + ' 標為「錄取」，') + '並立即寄出 ' + n + ' 封錄取通知信。\n\n信寄出後無法收回，確定嗎？')) { render(); return; }
+        send = true;
+      }
+    } else {
+      var got = who.filter(function (r) { return r.accept; }).length;
+      if (got && !confirm((ids.length > 1 ? '其中 ' + got + ' 人' : who[0].name) + '已經收到錄取通知信，改掉審核結果不會收回那封信。\n\n確定要改嗎？')) { render(); return; }
+    }
+    if (send) say(amsg, '正在寄出錄取通知，請稍候，不要關閉頁面…');
+    call({ action: 'adminSetStatus', token: session.token, ids: ids, status: status, send: send }).then(function (j) {
       if (!j.ok) return j.error === 'auth' ? (logout(), say(lmsg, '登入已過期，請重新登入。')) : say(amsg, '更新失敗，請按「重新整理」後再試一次。');
-      rows.forEach(function (r) { if (ids.indexOf(r.id) >= 0) r.status = status; });
-      render();
-      say(amsg, '已將 ' + j.updated + ' 人標為「' + (status || '未審核') + '」。');
-    }).catch(function () { say(amsg, '網路連線不穩，審核結果沒有存到，請再試一次。'); load(); });
+      var text = '已將 ' + j.updated + ' 人標為「' + (status || '未審核') + '」';
+      if (send) text += '，寄出 ' + (j.sent || 0) + ' 封錄取通知' + (j.unsent ? '；有 ' + j.unsent + ' 封沒有寄出（今天的寄信額度用完或信箱有誤），「錄取通知」欄空白的就是還沒寄的，明天再選取他們按一次「標為錄取」即可補寄' : '');
+      if (!send) { rows.forEach(function (r) { if (ids.indexOf(r.id) >= 0) r.status = status; }); render(); return say(amsg, text + '。'); }
+      return load().then(function () { say(amsg, text + '。'); });
+    }).catch(function () { say(amsg, send ? '網路連線不穩。請按「重新整理」，看「錄取通知」欄確認哪些已經寄出。' : '網路連線不穩，審核結果沒有存到，請再試一次。'); load(); });
   }
 
   /* ---- 匯出 ---- */
@@ -225,12 +239,12 @@
     }
   });
 
-  /* ---- 寄錄取通知（僅廠商帳號） ---- */
+  /* ---- 補寄錄取通知（僅廠商帳號；給標了錄取但信還沒寄出的人） ---- */
   $('send').addEventListener('click', function () {
     say(amsg, ''); busy($('send'), true);
     call({ action: 'adminSendAccept', token: session.token, dry: true }).then(function (j) {
       if (!j.ok) { busy($('send'), false); return say(amsg, '無法寄送，請重新登入後再試。'); }
-      if (!j.pending) { busy($('send'), false); return say(amsg, '沒有需要寄送的對象：請先把錄取者的審核結果標為「錄取」；已寄過的人不會重複寄。'); }
+      if (!j.pending) { busy($('send'), false); return say(amsg, '沒有需要補寄的對象：標為「錄取」時信就會直接寄出，已寄過的人不會重複寄。'); }
       if (j.pending > j.quota) { busy($('send'), false); return say(amsg, '有 ' + j.pending + ' 封要寄，但今天只剩 ' + j.quota + ' 封的寄信額度，請明天再寄或分批處理。'); }
       if (!confirm('將寄出 ' + j.pending + ' 封錄取通知信，寄出後無法收回。確定要寄嗎？')) { busy($('send'), false); return; }
       return call({ action: 'adminSendAccept', token: session.token }).then(function (k) {
