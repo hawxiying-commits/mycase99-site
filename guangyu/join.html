@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>內部報名｜光隅相聚</title>
+<meta property="og:title" content="光隅相聚｜團體場次內部報名">
+<meta property="og:description" content="填寫姓名並確認適合度，約一分鐘完成。">
+<meta property="og:image" content="https://mycase99.com/guangyu/assets/hero.jpg">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body style="background:var(--paper-3)">
+<div class="join">
+  <div class="join__top">
+    <a class="brand" href="index.html" aria-label="光隅相聚首頁"><svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg><span class="brand__name">光隅相聚</span></a>
+  </div>
+
+  <main id="main">
+    <h1>團體場次內部報名</h1>
+    <p class="join__lede">填寫姓名、看過下面的適合度清單，約一分鐘就能完成。</p>
+    <div class="session" id="session"></div>
+
+    <form id="join" novalidate>
+      <fieldset>
+        <legend>你的資料</legend>
+        <div class="form-grid">
+          <label class="f"><span>姓名</span><input name="name" autocomplete="name" required></label>
+          <label class="f"><span>部門／職稱 <i>選填</i></span><input name="dept" autocomplete="organization-title"></label>
+          <label class="f f--wide"><span>手機 <i data-phone-hint>選填</i></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="例：0912-345-678"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>適合度確認</legend>
+        <p style="margin:0 0 12px;color:var(--ink-2)">以下情況，你有任何一項符合嗎？</p>
+        <ul class="screen" id="screen"></ul>
+        <div class="choices" role="radiogroup" aria-label="適合度">
+          <label class="choice"><input type="radio" name="fit" value="ok"><span class="choice__body"><b>以上都沒有</b><small>我適合參加這次的催眠引導</small></span></label>
+          <label class="choice"><input type="radio" name="fit" value="talk"><span class="choice__body"><b>有其中一項，或我不確定</b><small>先保留名額，講師會私下與你聊聊</small></span></label>
+        </div>
+        <p class="fit-talk" id="fitTalk" hidden>謝謝你願意說。請留下手機，講師會在活動前私下與你聯繫，一起討論適合的參加方式，例如只在旁聆聽。這裡不會記錄你符合的是哪一項。</p>
+        <p class="field-error" id="fitErr" hidden>請選擇一項。</p>
+        <p class="privacy">這份確認只會記錄「適合參加」或「需先與講師聊聊」，不會記錄你符合的是哪一項。</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>參加須知</legend>
+        <label class="consent"><input type="checkbox" name="consent" required><span>我了解本活動為團體放鬆與壓力調適課程，<b>非醫療行為</b>，不取代專業醫療或心理治療。過程中我可以隨時睜開眼睛、調整姿勢或暫停。</span></label>
+        <label class="consent"><input type="checkbox" name="photo" required><span>我了解<b>活動現場會有拍攝紀錄</b>，僅供內部使用、不對外公開；若有需要，會另外與我個別相約拍攝。</span></label>
+      </fieldset>
+
+      <p class="field-error" id="err" hidden>還有欄位需要填寫，已幫你標示出來。</p>
+      <button type="submit" class="btn" style="width:100%;justify-content:center">送出報名</button>
+      <p class="demo-flag"><svg aria-hidden="true"><use href="#i-info"/></svg>展示版：報名資料只儲存在這台裝置的瀏覽器中。</p>
+    </form>
+
+    <div class="done" id="done" hidden tabindex="-1">
+      <svg class="done__mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>
+      <h3></h3>
+      <p class="done__text"></p>
+    </div>
+  </main>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40"><path d="M6 4 L22 30 L14 30 Z" fill="#E3A08C" opacity=".85"/><path d="M34 4 L18 30 L26 30 Z" fill="#E6A243" opacity=".85"/><path d="M20 6 V30 M20 30 L6 37 M20 30 L34 37" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 11v5.5M12 7.6v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+<script src="booking-store.js"></script>
+<script>
+(function(){
+  const G = window.GuangYu, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const WEEK = ['日','一','二','三','四','五','六'];
+  const q = new URLSearchParams(location.search);
+  const code = q.get('b');
+  const local = code && G.load().find(b => b.id === code);
+  const info = {
+    program: local ? local.program : q.get('p'),
+    date: local ? local.date : q.get('d'),
+    time: local ? `${local.start}–${local.end}` : (q.get('t') || '').replace('-', '–'),
+    org: local ? local.org : q.get('o')
+  };
+  const p = G.PROGRAMS[info.program];
+  const form = $('#join'), session = $('#session');
+
+  if (!code || !p || !/^\d{4}-\d{2}-\d{2}$/.test(info.date || '')) {
+    session.innerHTML = '<span>這個報名連結不完整，請向單位的聯絡窗口索取正確的連結。</span>';
+    form.hidden = true;
+    return;
+  }
+  const d = new Date(info.date + 'T00:00:00');
+  const when = `${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日（${WEEK[d.getDay()]}）${info.time}`;
+  const b = document.createElement('b'), s1 = document.createElement('span'), s2 = document.createElement('span');
+  b.textContent = `${p.name}・${p.sub}`; s1.textContent = when; s2.textContent = `${info.org || ''}　場次編號 ${code}`;
+  session.append(b, s1, s2);
+
+  G.SCREEN.forEach(t => { const li = document.createElement('li'); li.textContent = t; $('#screen').append(li); });
+
+  const phone = form.elements.phone;
+  const isTalk = () => form.elements.fit.value === 'talk';
+  form.addEventListener('change', e => {
+    if (e.target.name === 'fit') {
+      $('#fitErr').hidden = true;
+      $('#fitTalk').hidden = !isTalk();
+      $('[data-phone-hint]').textContent = isTalk() ? '講師會用這支電話聯繫你' : '選填';
+    }
+  });
+  $$('#join input').forEach(el => el.addEventListener('input', () => { const w = el.closest('.f, .consent'); if (w) w.classList.remove('is-invalid'); }));
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let first = null;
+    const mark = (el, bad) => { const w = el.closest('.f, .consent'); w.classList.toggle('is-invalid', bad); el.setAttribute('aria-invalid', bad); if (bad && !first) first = el; };
+    mark(form.elements.name, !form.elements.name.value.trim());
+    mark(phone, isTalk() ? !/^[\d\-\s+()#]{8,}$/.test(phone.value.trim()) : false);
+    const noFit = !form.elements.fit.value; $('#fitErr').hidden = !noFit; if (noFit && !first) first = form.querySelector('[name=fit]');
+    mark(form.elements.consent, !form.elements.consent.checked);
+    mark(form.elements.photo, !form.elements.photo.checked);
+    $('#err').hidden = !first;
+    if (first) { first.focus(); return; }
+
+    const j = G.addJoin({ booking: code, name: form.elements.name.value.trim(), dept: form.elements.dept.value.trim(), phone: phone.value.trim(), fit: form.elements.fit.value });
+    form.hidden = true;
+    const done = $('#done');
+    $('h3', done).textContent = j.fit === 'ok' ? '報名完成，當天見' : '已幫你保留名額';
+    $('.done__text', done).textContent = j.fit === 'ok'
+      ? `${j.name} 你好，已收到你的報名。當天穿寬鬆舒適的衣服來就好。`
+      : `${j.name} 你好，已收到你的報名。講師會在活動前用你留下的電話私下聯繫，一起討論適合你的參加方式。`;
+    done.hidden = false; done.focus(); scrollTo(0, 0);
+  });
+})();
+</script>
+</body>
+</html>

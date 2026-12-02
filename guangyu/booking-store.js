@@ -83,7 +83,31 @@
   }
 
   function remove(id) { save(load().filter(b => b.id !== id)); }
-  function clear() { localStorage.removeItem(KEY); }
+  function clear() { localStorage.removeItem(KEY); localStorage.removeItem(JKEY); }
+
+  /* ── 內部報名：每位參加者自己填，只記「適合參加」或「需先與講師聊聊」，不記是哪一項 ── */
+  const JKEY = 'guangyu.joins.v1';
+  const SCREEN = [
+    '有癲癇，或曾經有抽搐發作',
+    '被診斷過思覺失調、躁鬱症等，目前症狀還不穩定',
+    '常有嚴重的解離狀況，例如記憶空白、強烈的不真實感',
+    '正在接受精神科治療，還沒和醫師討論過參加這類活動',
+    '最近有傷害自己的念頭',
+    '活動當天會喝酒，或使用會影響清醒的藥物'
+  ];
+  function loadJoins() { try { return JSON.parse(localStorage.getItem(JKEY)) || []; } catch { return []; } }
+  function addJoin(data) {
+    const list = loadJoins();
+    const j = { id: 'J' + Date.now().toString(36).toUpperCase(), createdAt: new Date().toISOString(), ...data };
+    list.push(j); localStorage.setItem(JKEY, JSON.stringify(list)); return j;
+  }
+  function joinsFor(bookingId) { return loadJoins().filter(j => j.booking === bookingId); }
+  // 報名連結把場次資訊帶在網址上，同仁用自己的手機打開也看得到是哪一場
+  function joinURL(b) {
+    const q = new URLSearchParams({ b: b.id, p: b.program, d: b.date, t: `${b.start}-${b.end}`, o: b.org });
+    const local = /^(localhost|127\.0\.0\.1|mycase99\.com)$/.test(location.hostname);
+    return new URL('join.html?' + q, local ? location.href : 'https://mycase99.com/guangyu/').href;
+  }
 
   function toICS(b) {
     const p = PROGRAMS[b.program];
@@ -112,5 +136,5 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
-  window.GuangYu = { PROGRAMS, bounds, iso, slotsFor, dayStatus, load, add, update, remove, clear, toICS, download };
+  window.GuangYu = { PROGRAMS, bounds, iso, slotsFor, dayStatus, load, add, update, remove, clear, toICS, download, SCREEN, loadJoins, addJoin, joinsFor, joinURL };
 })();

@@ -341,6 +341,31 @@ body.on-dark .beams{opacity:0}
 .done__code b{display:block;font:500 28px/1.4 var(--sans);letter-spacing:.18em;color:var(--amber-ink);margin-top:4px}
 .done__text{max-width:30em;margin:0 auto 28px;color:var(--ink-2)}
 .done__actions{display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap}
+.joinbox{max-width:34em;margin:0 auto 32px;text-align:left;background:#FDF1DE;border-radius:14px;padding:22px 24px;box-shadow:inset 0 0 0 1px rgba(217,139,43,.3)}
+.joinbox__title{margin:0 0 6px;font:500 18px/1.5 var(--serif);letter-spacing:.08em;color:var(--ink)}
+.joinbox__text{margin:0 0 14px;font-size:14.5px;color:var(--ink-2)}
+.joinbox__row{display:flex;gap:10px;margin-bottom:12px}
+.joinbox__row input{flex:1;min-width:0;font:400 14px/1.4 var(--sans);color:var(--ink-2);background:#fff;border:0;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);padding:10px 16px}
+.joinbox .link{font-size:14.5px}
+
+/* ── 內部報名頁 join.html ── */
+.join{max-width:680px;margin:0 auto;padding:28px var(--gut) 90px}
+.join__top{display:flex;align-items:center;padding-bottom:20px;border-bottom:1.5px solid var(--ink);margin-bottom:clamp(28px,5vw,44px)}
+.join__top .brand{color:var(--ink)}
+.join h1{font:500 clamp(28px,5vw,38px)/1.35 var(--serif);letter-spacing:.12em;margin:0 0 8px}
+.join__lede{color:var(--ink-2);margin:0 0 24px}
+.session{background:#fff;border-radius:14px;padding:18px 22px;box-shadow:inset 0 0 0 1px var(--line);margin:0 0 32px;display:grid;gap:2px}
+.session b{font:500 20px/1.5 var(--serif);letter-spacing:.1em}
+.session span{color:var(--ink-2);font-size:15.5px}
+.join .booker{min-height:0}
+.join fieldset{border:0;margin:0 0 34px;padding:0;min-width:0}
+.join legend{font:500 22px/1.4 var(--serif);letter-spacing:.12em;margin-bottom:14px;padding:0}
+.screen{margin:0 0 18px;padding:16px 20px 16px 40px;background:var(--paper);border-radius:10px;color:var(--ink-2);font-size:15.5px;line-height:1.75}
+.screen li+li{margin-top:4px}
+.join .choices{margin-bottom:14px}
+.fit-talk{background:#FBE9E2;border-radius:10px;padding:14px 18px;font-size:15px;color:#6E3424;margin:0 0 6px}
+.join .consent+.consent{margin-top:12px}
+.privacy{font-size:13.5px;color:var(--ink-3);margin:10px 0 0}
 
 /* ── FAQ ── */
 .faq{padding-block:clamp(96px,12vw,160px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px)}

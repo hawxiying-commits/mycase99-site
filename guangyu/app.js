@@ -265,7 +265,9 @@
       ['聯絡窗口', f.contact.value],
       ['電話', f.phone.value],
       ['Email', f.email.value],
-      ['備註', f.note.value.trim() || '—']
+      ['備註', f.note.value.trim() || '—'],
+      ['內部報名', '送出後提供報名連結，請每位參加者完成報名與適合度確認'],
+      ['現場拍攝', '僅供內部使用、不對外公開']
     ];
     const dl = $('.summary', form);
     dl.innerHTML = '';
@@ -296,8 +298,16 @@
     dots.forEach(d => { d.classList.remove('is-active'); d.classList.add('is-done'); });
     $('.done__code b', done).textContent = last.id;
     $('.done__text', done).textContent = `${last.contact} 你好，我們已收到「${G.PROGRAMS[last.program].name}」${fmtDate(last.date)} ${last.start} 的預約申請。三個工作天內，我們會以電話或 Email 與你確認場地、人數與當天流程。`;
+    const url = G.joinURL(last);
+    $('[data-join-url]', done).value = url; $('[data-join-open]', done).href = url;
+    $('[data-copy]', done).textContent = '複製連結';
     done.hidden = false;
     done.focus();
+  });
+  $('[data-copy]', form).addEventListener('click', async e => {
+    const inp = $('[data-join-url]', done), btn = e.currentTarget;
+    try { await navigator.clipboard.writeText(inp.value); } catch { inp.select(); document.execCommand('copy'); }
+    btn.textContent = '已複製';
   });
 
   $('[data-ics]', form).addEventListener('click', () => { if (last) G.download(`光隅相聚-${last.id}.ics`, G.toICS(last), 'text/calendar'); });

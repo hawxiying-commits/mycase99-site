@@ -23,7 +23,7 @@
   .stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 8px;font-size:15px;color:var(--ink-2)}
   .stats b{font:500 22px/1 var(--serif);color:var(--ink);margin-right:6px}
   .tbl-wrap{overflow-x:auto;background:#fff;border-radius:14px;box-shadow:0 20px 50px -36px rgba(84,56,30,.5),inset 0 0 0 1px var(--line)}
-  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:980px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:1120px}
   th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
   th{font-weight:500;color:var(--ink-3);letter-spacing:.08em;font-size:13.5px;background:var(--paper-3);position:sticky;top:0}
   td small{display:block;color:var(--ink-3);font-size:13px}
@@ -37,6 +37,15 @@
   .empty{padding:80px 20px;text-align:center;color:var(--ink-3)}
   .empty svg{width:64px;height:64px;margin:0 auto 16px;color:var(--ink-3)}
   .empty p{margin:0 0 18px}
+  .jn b{font-weight:500}
+  .jn .warn{color:#A3341C}
+  .jn details{margin-top:6px;font-size:13.5px}
+  .jn summary{cursor:pointer;color:var(--ink-3);text-decoration:underline;text-underline-offset:.3em}
+  .jn ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+  .jn li span{color:var(--ink-3)}
+  .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:#DCE8D2;color:#2F4A22;margin-left:4px}
+  .tag--talk{background:#FBE0D6;color:#8A3420}
+  .copy{border:0;background:none;padding:0;margin-top:6px;font:inherit;font-size:13.5px;color:var(--amber-ink);cursor:pointer;text-decoration:underline;text-underline-offset:.3em}
 </style>
 </head>
 <body>
@@ -79,6 +88,12 @@
       .sort((a,b) => (a.date+a.start).localeCompare(b.date+b.start));
   }
 
+  function joinCell(b){
+    const js = G.joinsFor(b.id), talk = js.filter(j => j.fit === 'talk').length;
+    const list = js.length ? `<details><summary>名單</summary><ul>${js.map(j => `<li>${esc(j.name)}${j.dept ? ` <span>${esc(j.dept)}</span>` : ''}${j.fit === 'talk' ? `<span class="tag tag--talk">待聯繫</span> <span>${esc(j.phone)}</span>` : '<span class="tag">適合</span>'}</li>`).join('')}</ul></details>` : '';
+    return `<b>${js.length}</b> / ${esc(b.size)} 人${talk ? `<small class="warn">${talk} 人需先與講師聯繫</small>` : '<small>尚無需聯繫者</small>'}${list}<button class="copy" data-copy="${esc(G.joinURL(b))}">複製報名連結</button>`;
+  }
+
   function render(){
     const all = G.load(), list = filtered();
     const by = s => all.filter(b => b.status === s).length;
@@ -89,13 +104,14 @@
       return;
     }
     if (!list.length) { $('#wrap').innerHTML = `<div class="empty"><p>沒有符合篩選條件的預約。</p></div>`; return; }
-    $('#wrap').innerHTML = `<table><thead><tr><th>場次</th><th>方案</th><th>單位</th><th>人數／地點</th><th>聯絡窗口</th><th>備註</th><th>狀態</th><th></th></tr></thead><tbody>${
+    $('#wrap').innerHTML = `<table><thead><tr><th>場次</th><th>方案</th><th>單位</th><th>人數／地點</th><th>聯絡窗口</th><th>內部報名</th><th>備註</th><th>狀態</th><th></th></tr></thead><tbody>${
       list.map(b => `<tr>
         <td><span class="code">${fmt(b.date)} ${esc(b.start)}</span><small>${esc(b.id)}</small></td>
         <td>${esc(G.PROGRAMS[b.program]?.name)}<small>${esc(G.PROGRAMS[b.program]?.duration)}</small></td>
         <td>${esc(b.org)}<small>${esc(b.sector)}</small></td>
         <td>${esc(b.size)} 人<small>${esc(b.city)}・${esc(b.venue)}</small></td>
         <td>${esc(b.contact)}<small>${esc(b.phone)}<br>${esc(b.email)}</small></td>
+        <td class="jn">${joinCell(b)}</td>
         <td>${esc(b.note) || '—'}</td>
         <td><select class="status" data-id="${esc(b.id)}" data-v="${esc(b.status)}" aria-label="變更 ${esc(b.id)} 狀態">${['待確認','已確認','已取消'].map(s=>`<option${s===b.status?' selected':''}>${s}</option>`).join('')}</select></td>
         <td><button class="del" data-del="${esc(b.id)}">刪除</button></td>
@@ -103,13 +119,14 @@
   }
 
   $('#wrap').addEventListener('change', e => { const s = e.target.closest('.status'); if (s) { G.update(s.dataset.id, { status: s.value }); render(); } });
+  $('#wrap').addEventListener('click', async e => { const c = e.target.closest('[data-copy]'); if (!c) return; try { await navigator.clipboard.writeText(c.dataset.copy); } catch { prompt('複製這個報名連結：', c.dataset.copy); return; } c.textContent = '已複製'; setTimeout(() => c.textContent = '複製報名連結', 1600); });
   $('#wrap').addEventListener('click', e => { const d = e.target.closest('[data-del]'); if (d && confirm(`確定刪除預約 ${d.dataset.del}？此動作無法復原。`)) { G.remove(d.dataset.del); render(); } });
   ['#fStatus','#fProgram','#fText'].forEach(s => $(s).addEventListener('input', render));
-  $('#clear').addEventListener('click', () => { if (confirm('確定清除這個瀏覽器中所有展示預約資料？此動作無法復原。')) { G.clear(); render(); } });
+  $('#clear').addEventListener('click', () => { if (confirm('確定清除這個瀏覽器中所有展示預約與內部報名資料？此動作無法復原。')) { G.clear(); render(); } });
   $('#csv').addEventListener('click', () => {
-    const cols = [['id','預約編號'],['status','狀態'],['program','方案'],['date','日期'],['start','開始'],['end','結束'],['org','單位'],['sector','場域'],['size','人數'],['city','縣市'],['venue','場地'],['contact','聯絡窗口'],['phone','電話'],['email','Email'],['note','備註'],['createdAt','送出時間']];
+    const cols = [['id','預約編號'],['status','狀態'],['program','方案'],['date','日期'],['start','開始'],['end','結束'],['org','單位'],['sector','場域'],['size','人數'],['city','縣市'],['venue','場地'],['contact','聯絡窗口'],['phone','電話'],['email','Email'],['joined','內部報名人數'],['talk','需聯繫人數'],['note','備註'],['createdAt','送出時間']];
     const q = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
-    const rows = [cols.map(c=>q(c[1])).join(',')].concat(filtered().map(b => cols.map(([k]) => q(k==='program' ? G.PROGRAMS[b.program]?.name : b[k])).join(',')));
+    const rows = [cols.map(c=>q(c[1])).join(',')].concat(filtered().map(b => cols.map(([k]) => q(k==='program' ? G.PROGRAMS[b.program]?.name : k==='joined' ? G.joinsFor(b.id).length : k==='talk' ? G.joinsFor(b.id).filter(j=>j.fit==='talk').length : b[k])).join(',')));
     G.download(`光隅相聚預約-${G.iso(new Date())}.csv`, '﻿' + rows.join('\r\n'), 'text/csv;charset=utf-8');
   });
   addEventListener('storage', render);
