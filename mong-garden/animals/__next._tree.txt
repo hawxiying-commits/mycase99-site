@@ -1,0 +1,11 @@
+:HL["/mong-garden/_next/static/chunks/1t1hmb4fsz42z.css","style"]
+:HL["/mong-garden/_next/static/chunks/0i2hwhc_pu13i.css","style"]
+:HL["/mong-garden/_next/static/chunks/1a83_uqc2c4_h.css","style"]
+:HC["/",""]
+:HL["/mong-garden/capy/stand.webp","image"]
+:HL["/mong-garden/animals/alpaca.webp","image"]
+:HL["/mong-garden/animals/highland-cattle.webp","image"]
+:HL["/mong-garden/animals/mini-horse.webp","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"animals","h":64,"c":"$Q2"}]]
+0:{"b":"ERTlTKKv1LCKurwzqzWTl","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
