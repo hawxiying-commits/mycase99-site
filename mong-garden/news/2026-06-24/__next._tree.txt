@@ -1,9 +1,9 @@
 :HL["/mong-garden/_next/static/chunks/1t1hmb4fsz42z.css","style"]
 :HL["/mong-garden/_next/static/chunks/0i2hwhc_pu13i.css","style"]
-:HL["/mong-garden/_next/static/chunks/1a83_uqc2c4_h.css","style"]
+:HL["/mong-garden/_next/static/chunks/0m-py4a-mi_pc.css","style"]
 :HC["/",""]
 :HL["https://www.mong-garden.com/archive/news/normal/6JCM5a_16K6K6K6K6K6KLeWwgemdoi4yNDc2NDgwODE=.png","image",{"referrerPolicy":"no-referrer"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"2026-06-24","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"news","h":64,"c":"$Q2"}]]
-0:{"b":"ERTlTKKv1LCKurwzqzWTl","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"712v8r1ObYLV4nKn31OWE","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
