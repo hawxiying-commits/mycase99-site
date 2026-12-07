@@ -1,9 +1,9 @@
 :HL["/mong-garden/_next/static/chunks/1t1hmb4fsz42z.css","style"]
 :HL["/mong-garden/_next/static/chunks/0i2hwhc_pu13i.css","style"]
-:HL["/mong-garden/_next/static/chunks/0oc5762b0aj14.css","style"]
+:HL["/mong-garden/_next/static/chunks/2orwnqfs65-sx.css","style"]
 :HC["/",""]
 :HL["/mong-garden/animals/sika-deer.webp","image",{"fetchPriority":"high"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"sika-deer","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"animals","h":64,"c":"$Q2"}]]
-0:{"b":"X4SFG3vuMalLdvgY2Nzkz","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"Idyzr0CYxjlj3JGZQLAxf","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
